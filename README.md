@@ -2,8 +2,9 @@
 
 **[Idea-to-Production Agent Swarm](skills/swarm-it/references/idea-to-production.md)** (experimental fork)
 
-Match feedback to a project need, plan a scoped change, then run regression and acceptance checks
-on the exact commit. Try the offline Git demo with `python -B examples/idea_swarm_demo.py`.
+[Discover needs](skills/swarm-it/references/idea-discovery.md) from issues and feedback using optional local Ollama,
+rank evidence and hand approved routes to the Team Runner for implementation and commit-specific tests.
+Try `python -B examples/idea_swarm_demo.py` offline. See [third-party notices](skills/swarm-it/third_party/README.md).
 
 > [English](README.md) · [简体中文](README.zh-CN.md)
 

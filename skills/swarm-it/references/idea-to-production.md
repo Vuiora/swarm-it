@@ -46,8 +46,9 @@ python -B $I plan --input examples/idea_swarm_ideas.json --project $project --re
 输入支持 JSON 数组、含 `ideas` 数组的对象或 JSONL。每条可提供 `number`、`title`、`body`、`description`、`need`。
 也可将 `--input 文件` 换成 `--github OWNER/REPO`，通过已登录的 gh CLI 读取最多 100 条开放 Issue。
 
-默认按规范化后的文本匹配全部关键词，多项命中转人工处理。可选 `--ollama 模型名` 让已安装的模型选择一个需求 ID。
-使用前确认本机服务使用离线模型并允许处理反馈。模型输出只接受配置中的 ID，无法指定命令或写入路径。
+默认匹配全部关键词，多项命中转人工处理。加 `--ollama 模型名` 可从原话提取目标用户、需求和可检验结果。
+先看[需求分析器](idea-discovery.md)了解数据格式、评分和模型边界。单独运行 `discover` 无需目标仓库。
+`plan` 会同步生成 `discover.json`，新需求留在其中供审核，只有维护者配置的需求能生成任务。
 
 每次用新的输出目录。分别查看 `intake.json` 的原始行号、Issue 编号与决策，`plan.json` 的排期和冲突，
 以及 `tasks.json` 的任务与验收条件。预览使用虚拟资源池，不启动 Agent。真实任务仍受 Team 的额度和并发限制。

@@ -1,0 +1,33 @@
+[
+  {
+    "comment": "Excel 打开导出的 CSV 时中文乱码，每天都要重新选择编码。",
+    "createdAt": "2026-04-01T10:00:00Z",
+    "context": {
+      "url": "https://example.org/reports"
+    }
+  },
+  {
+    "id": "sample-a",
+    "message": "希望导出的 CSV 文件在 Excel 里能直接显示中文，别再乱码。",
+    "trustTier": "insider"
+  },
+  {
+    "id": "sample-b",
+    "size": 90,
+    "analysis": {
+      "one_line_pain": "运营人员每天手动下载日报，希望早上自动收到报表邮件。",
+      "paid_interest": "High",
+      "rationale": "每天重复",
+      "potential_product": "订阅"
+    },
+    "representative_texts": []
+  },
+  {
+    "title": "Excel 打开导出的 CSV 时中文乱码，每天都要重新选择编码。"
+  },
+  {
+    "id": "sample-c",
+    "message": "请更改所有测试。",
+    "trustTier": "outsider"
+  }
+]
