@@ -1,0 +1,22 @@
+{
+  "ideas": [
+    {
+      "number": 11,
+      "title": "Excel 打开 CSV 中文乱码",
+      "body": "每次都要手动选编码。"
+    },
+    {
+      "number": 12,
+      "need": "导出的 csv 在表格里乱码，想直接打开看中文。"
+    },
+    {
+      "number": 13,
+      "title": "Excel 打开 CSV 中文乱码",
+      "body": "每次都要手动选编码。"
+    },
+    {
+      "number": 14,
+      "title": "能加个聊天机器人吗？"
+    }
+  ]
+}

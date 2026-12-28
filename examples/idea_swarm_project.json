@@ -1,0 +1,22 @@
+{
+  "repo": "reports",
+  "reviewer": "reviewer",
+  "verify_profile": "regression",
+  "routes": {
+    "excel-csv": {
+      "target_user": "用 Excel 核对报表的运营人员",
+      "need": "导出的 CSV 在 Excel 里直接打开时中文可读",
+      "keywords": [
+        "csv",
+        "乱码"
+      ],
+      "anchor": "exporter.py",
+      "write_scope": [
+        "exporter.py"
+      ],
+      "priority": 80,
+      "outcome": "CSV 使用 UTF-8 BOM，解码后完整保留中文和原有列顺序",
+      "check": "excel-csv"
+    }
+  }
+}

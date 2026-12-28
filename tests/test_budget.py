@@ -26,6 +26,7 @@ STDLIB_NAMES = getattr(sys, "stdlib_module_names", _PY39_STDLIB)
 LOCAL_PACKAGES = frozenset({"swarm_it_lib", "swarm_it"})
 
 AST_BUDGETS = {
+    "skills/swarm-it/scripts/idea_to_production.py": 265,
     "skills/swarm-it/scripts/swarm_it.py": 2375,
     "skills/swarm-it/scripts/swarm_it_lib/__init__.py": 20,
     "skills/swarm-it/scripts/swarm_it_lib/io_safety.py": 320,
@@ -40,6 +41,7 @@ AST_BUDGETS = {
 }
 
 DOC_BYTE_BUDGETS = {
+    "skills/swarm-it/references/idea-to-production.md": 6500,
     "AGENTS.md": 4096,
     "CONTRIBUTING.md": 3072,
     "skills/swarm-it/SKILL.md": 2048,

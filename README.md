@@ -1,5 +1,10 @@
 # swarm-it
 
+**[Idea-to-Production Agent Swarm](skills/swarm-it/references/idea-to-production.md)** (experimental fork)
+
+Match feedback to a project need, plan a scoped change, then run regression and acceptance checks
+on the exact commit. Try the offline Git demo with `python -B examples/idea_swarm_demo.py`.
+
 > [English](README.md) · [简体中文](README.zh-CN.md)
 
 [![CI](https://github.com/B1lli/swarm-it/actions/workflows/ci.yml/badge.svg)](https://github.com/B1lli/swarm-it/actions/workflows/ci.yml)

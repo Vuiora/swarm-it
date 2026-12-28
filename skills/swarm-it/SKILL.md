@@ -40,6 +40,8 @@ via `PYTHONDONTWRITEBYTECODE=1 python3 -B` (Python 3.9+ stdlib; 12 commands).
 
 ## References
 
+- [Idea-to-Production](./references/idea-to-production.md) — optional feedback intake, team handoff and release gate.
+
 - [framework.md](./references/framework.md)
 - [governor.md](./references/governor.md)
 - [goal-alignment.md](./references/goal-alignment.md)

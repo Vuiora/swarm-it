@@ -1067,11 +1067,13 @@ def cmd_review(args: argparse.Namespace) -> Dict[str, Any]:
     _require(res["claim_id"] == claim["claim_id"] and int(res["epoch"]) == int(claim["epoch"]),
              "FENCED", "result does not match current claim epoch", 3)
     commit_oid = str(res["commit_oid"])
+    if getattr(args, "expected_commit", None) is not None:
+        _require(commit_oid == args.expected_commit, "RESULT_CHANGED", "review target changed", 3)
     mech_v, contract_ok, ch_files, total_ch, mech_reason, base_oid = verify_commit_in_repo(
         repo_dir, task, commit_oid, pinned_base_oid=claim.get("base_oid") or res.get("base_oid"),
         allow_gitlinks=bool(task.get("allow_gitlinks", False)))
     acc_items = task.get("acceptance") or []
-    if mech_v == "BLOCK":
+    if mech_v == "BLOCK" or (getattr(args, "strict_scope", False) and mech_v != "PASS"):
         return {"ok": False, "error": "MECH_BLOCKED", "task_id": tid, "epoch": int(res["epoch"]),
                 "commit_oid": commit_oid, "mech_verdict": mech_v, "mech_reason": mech_reason,
                 "profile_status": "skipped", "checks": {it["id"]: "skipped" for it in acc_items}}
@@ -1134,6 +1136,8 @@ def cmd_verify(args: argparse.Namespace) -> Dict[str, Any]:
     _require(res["claim_id"] == claim["claim_id"] and int(res["epoch"]) == int(claim["epoch"]),
              "FENCED", "result does not match current claim epoch", 3)
     _require(verifier != claim.get("member_id"), "SELF_VERIFY_FORBIDDEN", "cannot verify own result", 3)
+    if getattr(args, "expected_commit", None) is not None:
+        _require(res["commit_oid"] == args.expected_commit, "RESULT_CHANGED", "verification target changed", 3)
     _require(args.verdict is None or verifier in _auth_reviewers(task),
              "UNAUTHORIZED_VERDICT", f"{verifier} cannot issue explicit verdict", 3)
     prev_v = pre_state["verdicts"].get(tid)
@@ -1320,11 +1324,13 @@ def build_parser() -> argparse.ArgumentParser:
         )),
         ("review", "Read-only mechanical check + local allowlisted tests + receipt.", (
             ("--team-repo", {}), ("--member", {}), ("--task-id", req), ("--repo-dir", req),
+            ("--expected-commit", {}), ("--strict-scope", flg),
             ("--run-local-tests", flg), ("--ack-diff", {}),
             ("--format", {"dest": "fmt", "choices": ("json", "md"), "default": "json"}), ("--now", {}),
         )),
         ("verify", "Independently verify result commit and record verdict.", (
             ("--team-repo", {}), ("--verifier", {}), ("--task-id", req), ("--repo-dir", req),
+            ("--expected-commit", {}),
             ("--verdict", {"choices": ("pass", "request_changes"), "default": None}), ("--reason", {}),
             ("--attest", app), ("--format", {"dest": "fmt", "choices": ("json", "md"), "default": "json"}),
             ("--now", {}),

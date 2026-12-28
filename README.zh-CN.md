@@ -1,5 +1,10 @@
 # swarm-it
 
+**[Idea-to-Production Agent Swarm · 使用指南](skills/swarm-it/references/idea-to-production.md)**
+
+本分支新增实验框架，把用户反馈匹配到项目需求，交给 swarm-it 排期，在指定提交上跑回归和验收测试。
+运行 `python -B examples/idea_swarm_demo.py` 可在临时 Git 仓库体验完整流程，无需模型或密钥。
+
 > [English](README.md) · [简体中文](README.zh-CN.md)
 
 [![CI](https://github.com/B1lli/swarm-it/actions/workflows/ci.yml/badge.svg)](https://github.com/B1lli/swarm-it/actions/workflows/ci.yml)
